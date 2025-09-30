@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProDigital - 900+ Produk Digital Siap Jual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .benefits {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #667eea;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .benefit-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .highlight-box h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+        }
+
+        .checkmark {
+            color: #4caf50;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #f5576c;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            background: #ff6b7a;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.5);
+        }
+
+        .price-badge {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .guarantee {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .faq {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .faq h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: 600;
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+
+        .faq-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 25px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 25px 25px 25px;
+        }
+
+        .bonus {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .bonus h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+            
+            .benefits h2, .features h2, .faq h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>KERJAAN UTAMA ADA<br>KERJAAN SAMPINGAN PUN BESAR CUANNYA!</h1>
+        <p>"Gaji sering habis sebelum tanggal tua?"<br>Saatnya punya income kedua.</p>
+        <p>"Nggak ada waktu bikin produk?"<br>Tenang, ada cara jualan produk digital instan.</p>
+    </div>
+
+    <div class="benefits">
+        <div class="container">
+            <h2>APA SAJA YANG KAMU DAPATKAN?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>900+ Produk Digital</h3>
+                    <p>Siap jual & langsung cuan! Ratusan produk berkualitas siap dijual hari ini juga.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>100% Keuntungan</h3>
+                    <p>Gak ada potongan! Semua profit masuk ke kantong kamu tanpa ribet.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Tanpa Bikin Produk</h3>
+                    <p>Gak perlu bikin produk dari nol! Langsung bisa jualan setelah order!</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Bahan Promosi Lengkap</h3>
+                    <p>Cara jualan & bahan promosi sudah kami siapkan, tinggal pakai!</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>BELI 1X BISA DIJUAL BERKALI-KALI SETERUSNYA!</h3>
+                <p>Mulailah Bijak Memakai Waktu. Mulailah Bisnis Kecil-Kecilan.</p>
+            </div>
+
+            <div class="guarantee">
+                🛡️ 100% GARANSI UANG KEMBALI, JIKA TIDAK PUAS DENGAN PRODUK KAMI
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="container">
+            <h2>🚀 KENAPA HARUS BELI SEKARANG?</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="checkmark">✅</span>
+                    <p>Gak perlu repot bikin produk digital sendiri</p>
+                </div>
+                <div class="feature-item">
+                    <span class="checkmark">✅</span>
+                    <p>Bisa langsung dijual hari ini juga</p>
+                </div>
+                <div class="feature-item">
+                    <span class="checkmark">✅</span>
+                    <p>Modal kecil, untung besar berkali kali!</p>
+                </div>
+                <div class="feature-item">
+                    <span class="checkmark">✅</span>
+                    <p>Cocok untuk semua profesi: Pemula, IRT, Pekerja Kantoran, Mahasiswa</p>
+                </div>
+                <div class="feature-item">
+                    <span class="checkmark">✅</span>
+                    <p>Pasar luas & peluang profit tanpa batas</p>
+                </div>
+                <div class="feature-item">
+                    <span class="checkmark">✅</span>
+                    <p>Gaptek sekalipun bisa menghasilkan uang</p>
+                </div>
+            </div>
+
+            <div class="bonus">
+                <h3>🎁 BONUS SPESIAL!</h3>
+                <p style="font-size: 1.2em; text-align: center;">Landing page GRATIS! Jadi kamu langsung bisa jualan!</p>
+                <p style="text-align: center; margin-top: 10px;">Aktif selama 6 bulan ke depan. Landing page akan diberikan max 12 jam dari pembelian.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Bayar Sekali, Cuan 100% Berkali-kali!</h3>
+                <p style="font-size: 1.2em; margin: 20px 0;">
+                    • Jual 1x aja, langsung balik modal!<br>
+                    • Jual 10x, untung Rp 770.000!<br>
+                    • Tanpa stok, tanpa ribet, 100% profit milikmu!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <div class="container">
+            <h2 style="font-size: 2.5em; margin-bottom: 20px;">INVESTASI TERBAIK UNTUK MASA DEPANMU</h2>
+            <div class="price-badge">Rp 69.000</div>
+            <p style="font-size: 1.3em; margin-bottom: 30px;">Harga Special - Akses Selamanya!</p>
+            <a href="https://lynk.id/afadigital/krxrp1l68l75" class="cta-button">DAPATKAN SEKARANG!</a>
+            <p style="margin-top: 30px; font-size: 1.1em;">Kamu Akan Langsung Dapat Produknya Setelah Pembayaran Terkonfirmasi</p>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="container">
+            <h2>Panduan Lengkap A-Z</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px;">Kamu gak perlu bingung harus mulai dari mana</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>📚 Materi Terstruktur</h3>
+                    <p>Semua materi udah disusun rapi: Langkah 1 sampai 5 langsung praktik. Modul harian biar gak bingung harus ngapain dulu.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✍️ Copywriting & Strategi</h3>
+                    <p>Sistem copywriting, iklan, dan strategi closing udah disiapin!</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🎓 90+ Kelas Online</h3>
+                    <p>GRATIS 90+ Kelas Online Digital Marketing dalam satu Mega Bundle ini!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq">
+        <div class="container">
+            <h2>❓ Pertanyaan Yang Sering Ditanyakan</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Aku dah transfer mana filenya?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Setelah pembayaran terkonfirmasi, akan muncul link yang kalau diklik akan menuju ke semua file. Link juga akan dikirim ke email kamu.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Produknya dalam bentuk apa?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Produknya berupa file dan disusun dalam Google Drive. Kami sudah siapkan semua link asset produk kedalam bentuk File Excel dan PDF, sehingga memudahkan kamu untuk download dan menyimpannya.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Isi produknya apa saja?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Assets produknya ada banyak: Ecourse (Kelas Online), Video, Video template, EBook, Office kit, Photoshop file, Plugin, Template Desain via Canva & PPT, Theme Wordpress, Json Elementor, Banner Promosi, Excel Bisnis, dan masih banyak lagi.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Apakah bisa dijual kembali?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Bisa! Kamu bisa menjual kembali produk ini, baik satuan ataupun semuanya, ataupun secara bundle.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Kapan saya dapatkan akses produknya?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Setelah kamu selesai melakukan pembayaran, akan ada link di layar dan juga ke email kamu. Jadi gak perlu khawatir lupa linknya.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Gimana cara ordernya?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Kamu tinggal isi nama, email dan nomor Whatsapp. Nanti akan diarahkan ke menu pembayaran. Ada Bank Transfer, QRIS, Kartu Kredit, Virtual Account dan via Minimarket.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Apakah transaksi disini aman?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Insya Allah aman. Scalev adalah sebuah Perusahaan dibawah naungan PT. Interna Cipta Asia yang berkantor di Jakarta Selatan. Payment gateway oleh Xendit (berdiri sejak 2016).</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Apakah diajarkan cara menjual kembali?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Kami sudah siapkan video panduan cara menjual kembali produk digital via Scalev. Dan kami juga sudah siapkan video panduan cara beriklan Meta Ads.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <div class="container">
+            <h2 style="font-size: 2.5em; margin-bottom: 20px;">JANGAN TUNDA LAGI!</h2>
+            <p style="font-size: 1.3em; margin-bottom: 30px;">Sayang banget kalau kamu masih banyak mikir untuk ngeluarin uang 69rb. Disaat orang lain udah duluan ACTION jualan produk ini dan hasilkan Cuan Jutaan Rupiah!</p>
+            <a href="https://lynk.id/afadigital/krxrp1l68l75" class="cta-button">ORDER SEKARANG!</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>🧡 Terima kasih telah mempercayai produk digital kami!</p>
+            <p style="margin-top: 10px; opacity: 0.8;">© 2025 ProDigital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
